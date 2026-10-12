@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+a<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -774,6 +774,7 @@
         ========================================================= */
 
         let index = 0;
+        let redirectStarted = false;
 
         function typeText() {
 
@@ -811,6 +812,9 @@
 
         function finishIntro() {
 
+            if (redirectStarted) return;
+            redirectStarted = true;
+
             progress.textContent = "100%";
             progressFill.style.width = "100%";
 
@@ -820,12 +824,8 @@
 
                 setTimeout(() => {
 
-                    sessionStorage.setItem(
-                        "introDone",
-                        "true"
-                    );
-
-                   window.location.replace("./index.html?fromIntro=1");
+                    window.location.replace(
+                        "./index.html?fromIntro=1"
                     );
 
                 }, 800);
@@ -849,9 +849,5 @@
         );
 
     </script>
-
-
-(function () {
-  let seconds = 4;
 </body>
 </html>
